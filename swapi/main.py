@@ -19,7 +19,7 @@ PEOPLE_CNT = requests.get("https://www.swapi.tech/api/people/").json()["total_re
 """Получение информации о конкретном персонаже"""
 async def get_person(people_id: int, session: ClientSession):
     # Обратите внимание на URL, лучше использовать swapi.dev
-    url = f"https://swapi.dev/api/people/{people_id}/"
+    url = f"https://https://swapi.tech/api/people/{people_id}/"
     async with session.get(url) as response:
         # Если статус не 200 (ОК), значит ошибка или персонажа нет
         if response.status != 200:
@@ -117,7 +117,7 @@ async def insert_to_db(people: list[dict]) -> None:
             # 4. Коммит делаем ОДИН РАЗ после цикла (так намного быстрее)
             await db_session.commit()
 
-cdasync def main():
+async def main():
     await init_db()
     # 1. Используем контекстный менеджер (сам откроет и сам закроет сессию)
     async with aiohttp.ClientSession() as session:
